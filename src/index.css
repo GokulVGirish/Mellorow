@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Brand tokens ─────────────────────────
+   Colours come straight from the Mellorow brand board.            */
+@theme {
+  --color-terra: #944d31;
+  --color-terra-deep: #7a3d26;
+  --color-olive: #615e3f;
+  --color-ochre: #bf8136;
+  --color-indigo: #2d3a4b;
+  --color-cream: #f2ebdb;
+  --color-sand: #e6d9c2;
+  --color-ink: #3b2a22;
+
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-deco: "Poiret One", "Cormorant Garamond", serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-terra);
+    color: var(--color-cream);
+  }
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hide native cursor only on devices with a fine pointer */
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Paper grain overlay — gives every surface the printed, tactile feel of the brand board */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* The arch — the brand's signature shape */
+.arch {
+  border-radius: 999px 999px 0 0;
+}
+.arch-full {
+  border-radius: 999px 999px 28px 28px;
+}
+
+/* Wordmark rendered as a mask so it can take any colour */
+.wordmark {
+  display: block;
+  aspect-ratio: 759 / 106;
+  background: currentColor;
+  -webkit-mask: url("/brand/wordmark.svg") center / contain no-repeat;
+  mask: url("/brand/wordmark.svg") center / contain no-repeat;
+}
+
+.texture-terra {
+  background-color: var(--color-terra);
+  background-image: url("/brand/terra-texture.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* split-text helpers */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.char {
+  display: inline-block;
+  will-change: transform;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::after {
+    animation: none;
+  }
+}
